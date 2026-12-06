@@ -35,6 +35,14 @@ body{font-family:'Segoe UI',Arial,sans-serif;line-height:1.6;color:#e5e7eb;backg
 .card h3{margin-bottom:12px;color:#a5b4fc}
 a.tg{color:#f0abfc;font-weight:600;text-decoration:none}
 a.tg:hover{text-decoration:underline}
+
+/* Стили для формы ключа */
+.key-form{max-width:400px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.key-input{padding:16px;background:#15151f;border:1px solid rgba(255,255,255,.1);border-radius:12px;font-size:16px;color:#fff;outline:none;text-align:center;font-family:inherit;transition:border-color .2s}
+.key-input:focus{border-color:#818cf8}
+.error-msg{color:#ef4444;font-size:14px;display:none;margin-top:-5px}
+.success-box{display:none;background:#15151f;padding:32px;border-radius:16px;border:1px solid #818cf8;margin-top:20px;box-shadow:0 0 30px rgba(139,92,246,.2)}
+
 .footer{padding:30px 0;background:#08080d;color:#6b7280;text-align:center;font-size:14px;border-top:1px solid rgba(255,255,255,.05)}
 @media(max-width:768px){
 .burger{display:block}
@@ -66,7 +74,7 @@ a.tg:hover{text-decoration:underline}
 <div class="container">
 <h1>Newtone</h1>
 <p>Софт нового поколения. Быстро, стабильно, без лишнего.</p>
-<a href="https://t.me/tkovf" target="_blank" class="btn">Скачать</a>
+<a href="#contact" class="btn">Скачать</a>
 </div>
 </section>
 
@@ -90,9 +98,22 @@ a.tg:hover{text-decoration:underline}
 
 <section id="contact" class="section">
 <div class="container">
-<h2>Получить доступ</h2>
-<p style="margin-bottom: 24px; color: #9ca3af;">Для покупки и получения ключа напишите в Telegram.</p>
-<a href="https://t.me/tkovf" target="_blank" class="btn">Скачать</a>
+<h2>Активация</h2>
+<p style="margin-bottom: 24px; color: #9ca3af;">Введите ваш ключ для скачивания софта.</p>
+
+<div class="key-form" id="keyForm">
+    <input type="text" id="keyInput" class="key-input" placeholder="Введите ключ">
+    <div class="error-msg" id="errorMsg">Неверный ключ. Купите доступ в Telegram.</div>
+    <button onclick="checkKey()" class="btn">Проверить ключ</button>
+</div>
+
+<div class="success-box" id="successBox">
+    <h3 style="color:#a5b4fc; margin-bottom:16px;">Ключ принят! Скачивание началось...</h3>
+    <p style="margin-bottom:20px; color:#9ca3af; font-size:14px;">Если файл не начал скачиваться автоматически, нажмите кнопку ниже.</p>
+    <a href="https://github.com/unlock-pos/newtone1488/releases/download/v1.0/newtone.zip" class="btn" id="downloadBtn">Скачать вручную</a>
+</div>
+
+<p style="margin-top: 40px; color: #6b7280; font-size: 14px;">Нет ключа? <a class="tg" href="https://t.me/tkovf" target="_blank">Купить в Telegram</a></p>
 </div>
 </section>
 
@@ -101,6 +122,7 @@ a.tg:hover{text-decoration:underline}
 </footer>
 
 <script>
+// Логика бургер-меню
 const burger=document.getElementById('burger');
 const nav=document.querySelector('.nav');
 burger.addEventListener('click',()=>{
@@ -114,6 +136,39 @@ const target=document.querySelector(link.getAttribute('href'));
 if(target){target.scrollIntoView({behavior:'smooth'});nav.classList.remove('active');burger.classList.remove('active');}
 });
 });
+
+// Логика проверки ключа и скачивания
+function checkKey() {
+    const input = document.getElementById('keyInput').value.trim();
+    const errorMsg = document.getElementById('errorMsg');
+    const form = document.getElementById('keyForm');
+    const successBox = document.getElementById('successBox');
+
+    // ТВОЙ КЛЮЧ
+    const validKey = "NEWTONE2026";
+
+    if (input === validKey) {
+        // Прячем форму, показываем успех
+        form.style.display = 'none';
+        successBox.style.display = 'block';
+        errorMsg.style.display = 'none';
+        
+        // Автоматически запускаем скачивание с GitHub
+        const downloadUrl = "https://github.com/unlock-pos/newtone1488/releases/download/v1.0/newtone.zip";
+        
+        // Создаем невидимую ссылку и кликаем по ней (это заставляет браузер качать файл)
+        const a = document.createElement('a');
+        a.href = downloadUrl;
+        a.download = 'newtone.zip';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+    } else {
+        // Показываем ошибку
+        errorMsg.style.display = 'block';
+    }
+}
 </script>
 </body>
 </html>
